@@ -16,6 +16,9 @@ pub fn run_activity(activity_update_receiver: Receiver<Activity>) -> anyhow::Res
 pub fn new_activity_from_window_info(window_info: &ActiveWindowInfo) -> Activity<'static> {
     Activity::new()
         .name(window_info.title.clone())
-        .details(window_info.class_name.clone())
+        .details(window_info.title.clone())
+        .details_url("https://github.com/tsuji-riya/discord_rich_presence_win/")
+        .state(window_info.class_name.clone())
+        .state_url("https://github.com/tsuji-riya/discord_rich_presence_win/")
         .activity_type(ActivityType::Competing)
 }

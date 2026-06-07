@@ -27,7 +27,7 @@ pub fn get_active_window() -> Option<ActiveWindowInfo> {
         let class_name = if class_len > 0 {
             wide_to_string(&class_buf[..class_len as usize])
         } else {
-            "(不明)".to_string()
+            "NoClassName".to_string()
         };
 
         Some(ActiveWindowInfo {
